@@ -1,64 +1,111 @@
 :root {
-  --wall: #f6f0dc;
+  --wall: #cfc6a2;
   --ink: #1c2430;
   --sign: #1468a8;
-  --line: #e0d6bc;
-  --today: #efe3b8;
-  --muted: #5e624f;
+  --sky: #f7fbff;
+  --muted: #3e4630;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--wall); color: var(--ink); font-family: Lexend, sans-serif; font-size: 1.02rem; line-height: 1.5; }
+body { margin: 0; background: var(--wall); color: var(--ink); font-family: Nunito, sans-serif; font-size: 1.05rem; line-height: 1.45; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--sign); outline-offset: 3px; }
-.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 28px; background: var(--wall); }
-.brand { font-weight: 700; text-decoration: none; font-size: 1.15rem; }
-.nav-toggle { display: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); background: transparent; font: inherit; color: var(--ink); }
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 64px; padding: 0 28px; background: var(--wall);
+}
+.brand { font-family: "League Spartan", sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: -0.03em; text-decoration: none; }
+.nav-toggle { display: none; min-height: 44px; padding: 0 14px; border: 1px solid #1c2430; background: transparent; font: inherit; color: var(--ink); }
 .top nav { display: flex; align-items: center; gap: 22px; }
 .top nav a { text-decoration: none; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; background: var(--sign); color: #f7fbff; font-weight: 700; text-decoration: none; }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: none; }
-.hero { display: grid; grid-template-columns: minmax(280px, 720px) minmax(280px, 460px); gap: 28px; padding: 12px 28px 36px; align-items: start; }
-.signboard { background: var(--sign); color: #f7fbff; padding: 28px 24px 22px; }
-.signboard .role { margin: 0; }
-.signboard h1 { margin: 4px 0 10px; font-size: clamp(2.8rem, 5vw, 4.4rem); letter-spacing: -0.04em; line-height: 0.95; }
-.signboard .btn { background: #f7fbff; color: var(--sign); margin-top: 8px; }
-.tariff { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 16px;
+  background: var(--sign); color: var(--sky);
+  font-family: "League Spartan", sans-serif; font-weight: 700; text-decoration: none;
+}
+.signboard .btn { background: var(--sky); color: var(--sign); }
+.btn.light { background: var(--ink); color: var(--wall); }
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+
+.hero { padding-bottom: 8px; }
+.hero img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 46vh;
+  margin-inline: auto;
+}
+.signboard {
+  margin: -56px 8vw 0;
+  background: var(--sign);
+  color: var(--sky);
+  padding: 22px 24px 18px;
+}
+.role { margin: 0; }
+.signboard h1 {
+  margin: 0;
+  font-family: "League Spartan", sans-serif; font-weight: 700;
+  font-size: clamp(3.4rem, 8vw, 6.5rem);
+  letter-spacing: -0.04em; line-height: 0.9;
+}
+.status { font-weight: 700; }
+.tariff { display: flex; gap: 28px; margin-top: 16px; flex-wrap: wrap; }
 .tariff p { margin: 0; }
-.tariff b { display: block; font-size: 1.7rem; }
-.tariff span { display: block; font-size: 0.82rem; }
-h2 { margin: 0 0 12px; font-size: 2rem; letter-spacing: -0.03em; }
-.steps { padding: 8px 28px 36px; }
-.steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.steps li { border-top: 4px solid var(--sign); padding-top: 12px; }
-.steps b { display: block; font-size: 2rem; color: var(--sign); }
-.room { display: grid; grid-template-columns: minmax(240px, 460px) minmax(260px, 1fr); gap: 28px; padding: 0 28px 32px; }
+.tariff b { display: block; font-family: "League Spartan", sans-serif; font-size: clamp(3rem, 6vw, 4.5rem); line-height: 0.85; }
+.tariff span { font-size: 0.9rem; }
+
+.steps, .room, .day, .where { padding: 28px; }
+h2 { margin: 0 0 10px; font-family: "League Spartan", sans-serif; font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -0.03em; line-height: 0.95; }
+.steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.steps li { font-size: 1.2rem; max-width: 40rem; }
+.steps b { font-family: "League Spartan", sans-serif; font-size: 2rem; color: var(--sign); margin-right: 8px; }
+
+.room { display: grid; grid-template-columns: minmax(220px, 420px) minmax(240px, 1fr); gap: 24px; align-items: start; }
 blockquote { margin: 0 0 16px; }
 blockquote p { margin: 0; }
 .who { color: var(--muted); margin-top: 4px; }
-.day { padding: 0 28px 28px; max-width: 560px; }
+
+.day { max-width: 560px; padding-top: 0; }
 .hours { list-style: none; margin: 0; padding: 0; }
-.hours li { display: flex; justify-content: space-between; padding: 14px 12px; background: var(--today); box-shadow: inset 3px 0 0 var(--sign); }
-.where { display: grid; grid-template-columns: minmax(260px, 420px) minmax(280px, 1fr); gap: 28px; padding: 0 28px 40px; }
-.phone a { font-size: 1.8rem; font-weight: 700; text-decoration: none; }
-.where iframe { width: 100%; height: 300px; border: 0; background: #e7dfc4; }
+.hours li {
+  display: flex; justify-content: space-between;
+  padding: 14px 16px; background: var(--sign); color: var(--sky);
+  font-family: "League Spartan", sans-serif; font-weight: 700; font-size: 1.3rem;
+}
+.hours li.is-today { box-shadow: inset 6px 0 0 #f2d15a; }
+
+.where h2 { font-size: clamp(3.5rem, 10vw, 7rem); }
+.phone a { font-family: "League Spartan", sans-serif; font-size: 2.4rem; font-weight: 700; text-decoration: none; }
+.where iframe { width: 100%; height: 260px; border: 0; margin-top: 12px; background: #ddd4ae; }
 body > footer { padding: 0 28px 36px; color: var(--muted); font-size: 0.92rem; }
 body > footer p { margin: 0 0 6px; }
 .call-float { display: none; }
+
 @media (max-width: 900px) {
-  .hero, .steps ol, .room, .where { grid-template-columns: 1fr; }
-  .tariff { grid-template-columns: 1fr; }
+  .room { grid-template-columns: 1fr; }
+  .signboard { margin-left: 20px; margin-right: 20px; }
 }
 @media (max-width: 860px) {
   .nav-toggle { display: inline-flex; align-items: center; }
   .top { padding: 0 20px; }
-  .top nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 20px 18px; background: var(--wall); }
+  .top nav {
+    display: none; position: absolute; top: 64px; left: 0; right: 0;
+    flex-direction: column; align-items: flex-start; gap: 4px;
+    padding: 8px 20px 18px; background: var(--wall);
+  }
   .top nav.is-open { display: flex; }
   .top nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); }
-  .hero, .steps, .room, .day, .where, body > footer { padding-left: 20px; padding-right: 20px; }
-  .call-float { position: fixed; left: 20px; right: 20px; bottom: 16px; z-index: 6; display: none; min-height: 48px; align-items: center; justify-content: center; background: var(--sign); color: #f7fbff; font-weight: 700; text-decoration: none; }
+  .steps, .room, .day, .where, body > footer { padding-left: 20px; padding-right: 20px; }
+  .call-float {
+    position: fixed; left: 20px; right: 20px; bottom: 16px; z-index: 6;
+    display: none; min-height: 48px; align-items: center; justify-content: center;
+    background: var(--sign); color: var(--sky); font-family: "League Spartan", sans-serif;
+    font-weight: 700; text-decoration: none;
+  }
   .call-float.is-visible { display: flex; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover { filter: none; } }
