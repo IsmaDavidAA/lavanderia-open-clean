@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://ismadavidaa.github.io/lavanderia-open-clean/assets/fachada.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LaundryService","name":"Lavandería Autoservicio Open Clean","description":"Lavandería de autoservicio.","telephone":"+59164628709","image":"https://ismadavidaa.github.io/lavanderia-open-clean/assets/fachada.jpg","address":{"@type":"PostalAddress","streetAddress":"C. Antezana","addressLocality":"Cochabamba","addressCountry":"BO"},"geo":{"@type":"GeoCoordinates","latitude":-17.3901221,"longitude":-66.1522463},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"22:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"17"}}
@@ -32,52 +32,67 @@
   </header>
   <main>
     <section class="hero" id="inicio">
-      <img src="assets/fachada.jpg" width="1600" height="1200" alt="Fachada amarilla de Lavandería Autoservicio Open Clean">
-      <div class="signboard">
-        <p class="role">Autoservicio · 5,0 sobre 17 reseñas</p>
-        <h1>Open Clean</h1>
+      <div class="hero-copy">
+        <p class="role">Lavandería de autoservicio</p>
+        <h1>Hasta las 22:00, todos los días.</h1>
+        <p class="lede">C. Antezana, esquina Colombia. 5,0 sobre 17 reseñas.</p>
         <p class="status" data-status>Consultando el horario…</p>
+        <ul class="tariff">
+          <li><b>12</b><span>8 kg</span></li>
+          <li><b>18</b><span>14 kg</span></li>
+          <li><b>8</b><span>secadora</span></li>
+        </ul>
+        <p class="fine">Bolivianos de muestra. El sobre de jabón sale a 3.</p>
         <a class="btn" href="tel:+59164628709">Llamar al 64628709</a>
-        <div class="tariff">
-          <p><b>12</b><span>8 kg</span></p>
-          <p><b>18</b><span>14 kg</span></p>
-          <p><b>8</b><span>secadora</span></p>
-        </div>
       </div>
+      <img src="assets/maquinas.jpg" width="899" height="660" alt="Lavadoras de Open Clean contra la pared de cerámica">
+    </section>
+
+    <section class="street">
+      <img src="assets/fachada.jpg" width="1600" height="1200" alt="Fachada amarilla de Lavandería Autoservicio Open Clean">
     </section>
 
     <section class="steps" id="pasos">
-      <h2>Sin mostrador</h2>
+      <h2>Cómo se lava</h2>
       <ol>
-        <li><b>1</b> Carga la ropa suelta, sin la bolsa.</li>
-        <li><b>2</b> El jabón va en la gaveta. El sobre de muestra sale a Bs 3.</li>
-        <li><b>3</b> La secadora está al lado. Si quieres, acomodan la ropa.</li>
+        <li><b>01</b><span>La ropa entra suelta, sin la bolsa.</span></li>
+        <li><b>02</b><span>El jabón va en la gaveta.</span></li>
+        <li><b>03</b><span>La secadora está al lado. Si quieres, acomodan la ropa.</span></li>
       </ol>
     </section>
 
-    <section class="room">
-      <img src="assets/maquinas.jpg" width="899" height="660" alt="Lavadoras de Open Clean contra la pared de cerámica">
-      <div>
-        <blockquote><p>Muy buen servicio. Se aseguraron de que todo estuviera correctamente lavado y secado para que estuviera a tiempo mi pedido, además de que me hicieran el favor de acomodarla. Los chicos que me atendieron fueron muy amables.</p><p class="who">Ali S.</p></blockquote>
-        <blockquote><p>Buen servicio, atención de calidad, te dejan la ropa suave</p><p class="who">William Mamani</p></blockquote>
-        <blockquote><p>Hermoso servicio, ahora ya no tendre que lavar mi ropa 11/10</p><p class="who">pwn_0.i.15</p></blockquote>
+    <section class="voices">
+      <blockquote class="lead">
+        <p>Muy buen servicio. Se aseguraron de que todo estuviera correctamente lavado y secado para que estuviera a tiempo mi pedido, además de que me hicieran el favor de acomodarla. Los chicos que me atendieron fueron muy amables.</p>
+        <p class="who">Ali S.</p>
+      </blockquote>
+      <div class="pair">
+        <blockquote>
+          <p>Buen servicio, atención de calidad, te dejan la ropa suave</p>
+          <p class="who">William Mamani</p>
+        </blockquote>
+        <blockquote>
+          <p>Hermoso servicio, ahora ya no tendre que lavar mi ropa 11/10</p>
+          <p class="who">pwn_0.i.15</p>
+        </blockquote>
       </div>
     </section>
 
-    <section class="day" id="horario">
-      <h2>Todos los días</h2>
-      <ol class="hours">
-        <li data-days="0,1,2,3,4,5,6"><span>Todos los días</span><strong>08:00 – 22:00</strong></li>
-      </ol>
+    <section class="visit">
+      <div class="day" id="horario">
+        <h2>El día</h2>
+        <ol class="hours">
+          <li data-days="0,1,2,3,4,5,6"><span>Todos los días</span><strong>08:00 – 22:00</strong></li>
+        </ol>
+      </div>
+      <div class="where" id="donde">
+        <h2>Antezana</h2>
+        <p>Esquina con C. Colombia. Cochabamba. Plus code JR5X+X4.</p>
+        <p class="phone"><a href="tel:+59164628709">64628709</a></p>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-17.3901221,-66.1522463">Cómo llegar</a>
+      </div>
     </section>
-
-    <section class="where" id="donde">
-      <h2>Antezana</h2>
-      <p>Esquina con C. Colombia. Cochabamba. Plus code JR5X+X4.</p>
-      <p class="phone"><a href="tel:+59164628709">64628709</a></p>
-      <a class="btn light" href="https://www.google.com/maps/dir/?api=1&amp;destination=-17.3901221,-66.1522463">Cómo llegar</a>
-      <iframe title="Mapa de Open Clean" src="https://maps.google.com/maps?q=-17.3901221,-66.1522463&amp;z=17&amp;output=embed" loading="lazy"></iframe>
-    </section>
+    <iframe title="Mapa de Open Clean" src="https://maps.google.com/maps?q=-17.3901221,-66.1522463&amp;z=17&amp;output=embed" loading="lazy"></iframe>
   </main>
   <footer>
     <p>Lavandería Autoservicio Open Clean, C. Antezana, Cochabamba</p>

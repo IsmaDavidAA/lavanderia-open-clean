@@ -1,111 +1,209 @@
 :root {
-  --wall: #cfc6a2;
+  --paper: #f3f0e8;
   --ink: #1c2430;
-  --sign: #1468a8;
-  --sky: #f7fbff;
-  --muted: #3e4630;
+  --blue: #1468a8;
+  --line: #ddd6c8;
+  --muted: #5e675c;
+  --edge: 28px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--wall); color: var(--ink); font-family: Nunito, sans-serif; font-size: 1.05rem; line-height: 1.45; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Figtree, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--sign); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
 .top {
   position: sticky; top: 0; z-index: 5;
   display: flex; align-items: center; justify-content: space-between;
-  min-height: 64px; padding: 0 28px; background: var(--wall);
+  min-height: 64px; padding: 0 var(--edge);
+  background: var(--paper);
 }
-.brand { font-family: "League Spartan", sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: -0.03em; text-decoration: none; }
-.nav-toggle { display: none; min-height: 44px; padding: 0 14px; border: 1px solid #1c2430; background: transparent; font: inherit; color: var(--ink); }
+.brand {
+  font-weight: 700; font-size: 1.15rem; letter-spacing: -0.03em;
+  text-decoration: none; color: var(--blue);
+}
+.nav-toggle {
+  display: none; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line); background: var(--paper);
+  font: inherit; color: var(--ink);
+}
 .top nav { display: flex; align-items: center; gap: 22px; }
 .top nav a { text-decoration: none; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; padding: 0 16px;
-  background: var(--sign); color: var(--sky);
-  font-family: "League Spartan", sans-serif; font-weight: 700; text-decoration: none;
+  min-height: 44px; padding: 0 18px;
+  background: var(--blue); color: #f4f9fd;
+  font-weight: 700; text-decoration: none;
 }
-.signboard .btn { background: var(--sky); color: var(--sign); }
-.btn.light { background: var(--ink); color: var(--wall); }
-.btn:hover { filter: brightness(1.08); }
+.btn:hover { background: #0f5690; }
 .btn:active { transform: translateY(1px); }
 
-.hero { padding-bottom: 8px; }
-.hero img {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 46vh;
-  margin-inline: auto;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.86fr) minmax(320px, 1.14fr);
+  gap: 40px;
+  align-items: center;
+  min-height: calc(100vh - 64px);
+  min-height: calc(100svh - 64px);
+  padding: 28px var(--edge);
 }
-.signboard {
-  margin: -56px 8vw 0;
-  background: var(--sign);
-  color: var(--sky);
-  padding: 22px 24px 18px;
+.role {
+  margin: 0 0 8px;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 0.92rem;
 }
-.role { margin: 0; }
-.signboard h1 {
+h1 {
   margin: 0;
-  font-family: "League Spartan", sans-serif; font-weight: 700;
-  font-size: clamp(3.4rem, 8vw, 6.5rem);
-  letter-spacing: -0.04em; line-height: 0.9;
+  max-width: 11ch;
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: clamp(3.3rem, 5.6vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
 }
-.status { font-weight: 700; }
-.tariff { display: flex; gap: 28px; margin-top: 16px; flex-wrap: wrap; }
-.tariff p { margin: 0; }
-.tariff b { display: block; font-family: "League Spartan", sans-serif; font-size: clamp(3rem, 6vw, 4.5rem); line-height: 0.85; }
-.tariff span { font-size: 0.9rem; }
+.lede { max-width: 34ch; margin: 16px 0 8px; }
+.status { margin: 0 0 8px; font-weight: 700; }
+.tariff {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 8px;
+  padding: 14px 0 0;
+  border-top: 3px solid var(--blue);
+}
+.tariff b {
+  display: block;
+  font-family: "Instrument Serif", serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--blue);
+}
+.tariff span { display: block; margin-top: 2px; }
+.fine { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; }
+.hero img {
+  width: 100%;
+  height: auto;
+  justify-self: end;
+}
 
-.steps, .room, .day, .where { padding: 28px; }
-h2 { margin: 0 0 10px; font-family: "League Spartan", sans-serif; font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: -0.03em; line-height: 0.95; }
-.steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.steps li { font-size: 1.2rem; max-width: 40rem; }
-.steps b { font-family: "League Spartan", sans-serif; font-size: 2rem; color: var(--sign); margin-right: 8px; }
+.street img { width: 100%; }
 
-.room { display: grid; grid-template-columns: minmax(220px, 420px) minmax(240px, 1fr); gap: 24px; align-items: start; }
-blockquote { margin: 0 0 16px; }
+.steps, .voices, .visit { padding: 48px var(--edge); }
+h2 {
+  margin: 0 0 16px;
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  border-top: 1px solid var(--line);
+}
+.steps li { padding-top: 16px; }
+.steps b {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Instrument Serif", serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--blue);
+}
+.steps span { display: block; max-width: 28ch; }
+
+.voices {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.3fr) minmax(240px, 0.8fr);
+  gap: 36px;
+  align-items: start;
+  padding-top: 8px;
+}
+blockquote { margin: 0; }
 blockquote p { margin: 0; }
-.who { color: var(--muted); margin-top: 4px; }
+.lead p:first-child {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  line-height: 1.25;
+}
+.pair blockquote + blockquote { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+.who { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
 
-.day { max-width: 560px; padding-top: 0; }
+.visit {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(260px, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding-bottom: 28px;
+}
 .hours { list-style: none; margin: 0; padding: 0; }
 .hours li {
-  display: flex; justify-content: space-between;
-  padding: 14px 16px; background: var(--sign); color: var(--sky);
-  font-family: "League Spartan", sans-serif; font-weight: 700; font-size: 1.3rem;
+  display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.15rem;
 }
-.hours li.is-today { box-shadow: inset 6px 0 0 #f2d15a; }
-
-.where h2 { font-size: clamp(3.5rem, 10vw, 7rem); }
-.phone a { font-family: "League Spartan", sans-serif; font-size: 2.4rem; font-weight: 700; text-decoration: none; }
-.where iframe { width: 100%; height: 260px; border: 0; margin-top: 12px; background: #ddd4ae; }
-body > footer { padding: 0 28px 36px; color: var(--muted); font-size: 0.92rem; }
+.hours li.is-today { color: var(--blue); border-top-color: var(--blue); }
+.hours strong { font-variant-numeric: tabular-nums; }
+.phone a {
+  font-family: "Instrument Serif", serif;
+  font-size: 2.6rem;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--blue);
+}
+.where .btn { margin-top: 8px; }
+main > iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+  background: #e7e2d6;
+}
+body > footer {
+  padding: 22px var(--edge) 40px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
 body > footer p { margin: 0 0 6px; }
 .call-float { display: none; }
 
 @media (max-width: 900px) {
-  .room { grid-template-columns: 1fr; }
-  .signboard { margin-left: 20px; margin-right: 20px; }
+  .hero, .steps ol, .voices, .visit { grid-template-columns: 1fr; }
+  h1 { max-width: 14ch; }
 }
 @media (max-width: 860px) {
+  :root { --edge: 20px; }
   .nav-toggle { display: inline-flex; align-items: center; }
-  .top { padding: 0 20px; }
   .top nav {
     display: none; position: absolute; top: 64px; left: 0; right: 0;
     flex-direction: column; align-items: flex-start; gap: 4px;
-    padding: 8px 20px 18px; background: var(--wall);
+    padding: 8px var(--edge) 18px; background: var(--paper);
   }
   .top nav.is-open { display: flex; }
-  .top nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); }
-  .steps, .room, .day, .where, body > footer { padding-left: 20px; padding-right: 20px; }
+  .top nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .top nav a:not(.btn) { color: var(--ink); }
   .call-float {
     position: fixed; left: 20px; right: 20px; bottom: 16px; z-index: 6;
     display: none; min-height: 48px; align-items: center; justify-content: center;
-    background: var(--sign); color: var(--sky); font-family: "League Spartan", sans-serif;
-    font-weight: 700; text-decoration: none;
+    background: var(--blue); color: #f4f9fd; font-weight: 700; text-decoration: none;
   }
   .call-float.is-visible { display: flex; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover { filter: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
